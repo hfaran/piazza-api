@@ -211,7 +211,7 @@ class Network(object):
         """
         try:
             cid = post["id"]
-        except KeyError:
+        except (KeyError, TypeError):
             cid = post
 
         params = {
@@ -281,7 +281,7 @@ class Network(object):
         """
         try:
             cid = post["id"]
-        except KeyError:
+        except (KeyError, TypeError):
             cid = post
 
         params = {
@@ -353,7 +353,7 @@ class Network(object):
         """
         try:
             cid = post["id"]
-        except KeyError:
+        except (KeyError, TypeError):
             cid = post
 
         params = {
@@ -374,7 +374,7 @@ class Network(object):
         """
         try:
             cid = post['id']
-        except KeyError:
+        except (KeyError, TypeError):
             cid = post
 
         params = {
