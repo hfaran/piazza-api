@@ -23,3 +23,29 @@ class InstructorAnswerTest(unittest.TestCase):
                     "revision": 1,
                     "anonymous": "yes",
                 })
+
+
+class PostIdFormsTest(unittest.TestCase):
+    """Methods documented as taking a post dict, or its ID directly."""
+
+    # (method, extra arguments, RPC method that should receive the ID)
+    METHODS = [
+        ("create_followup", ("content",), "content_create"),
+        ("create_reply", ("content",), "content_create"),
+        ("update_post", ("content",), "content_update"),
+        ("resolve_post", (), "content_mark_resolved"),
+        ("pin_post", (), "content_pin"),
+    ]
+
+    def test_accepts_documented_post_id_forms(self):
+        for method, args, rpc_method in self.METHODS:
+            for post, cid in [("post-1", "post-1"), (42, 42), ({"id": "post-1"}, "post-1")]:
+                with self.subTest(method=method, post=post):
+                    network = Network("test-network", Mock())
+                    network._rpc = Mock()
+
+                    getattr(network, method)(post, *args)
+
+                    rpc = getattr(network._rpc, rpc_method)
+                    rpc.assert_called_once()
+                    self.assertEqual(rpc.call_args[0][0]["cid"], cid)
