@@ -1,9 +1,9 @@
-FROM python:3.9.2-alpine3.13
+FROM python:3.14-alpine
 
 WORKDIR /piazza
 
 COPY . .
 
-RUN python setup.py develop
+RUN pip install -e .
 
 CMD /bin/sh

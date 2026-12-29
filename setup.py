@@ -26,7 +26,7 @@ setup(
     url='http://github.com/hfaran/piazza-api/',
     license='MIT License',
     author='Hamza Faran',
-    python_requires='>=3.6',
+    python_requires='>=3.11',
     install_requires=install_requires,
     description="Unofficial Client for Piazza's Internal API",
     long_description=long_description,
