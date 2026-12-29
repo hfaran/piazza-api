@@ -11,17 +11,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    # Runs in the official Python images because setup-python no longer has
-    # Python 3.6, the oldest version the code supports, for current runners.
-    container: python:${{ matrix.python }}-slim
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.6', '3.10', '3']
+        # The oldest version setup.py allows, and the latest release.
+        python: ['3.11', '3.x']
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ matrix.python }}
     - name: Install dependencies
       run: pip install -r requirements.txt
     - name: Run tests
